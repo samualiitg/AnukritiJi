@@ -15,8 +15,8 @@ export const firebaseConfig = {
 //    The emails must stay exactly like this: they are the two logins you create in README step 2.
 //    Each person's 6-digit code is the password you give that login.
 export const PEOPLE = [
-  { name: "Sexy Lady", email: "a@just-us.chat" },
-  { name: "Handsome Looney Tunes", email: "b@just-us.chat" },
+  { name: "Apki Anukriti", email: "a@just-us.chat" },
+  { name: "Apka BoyFriend", email: "b@just-us.chat" },
 ];
 
 // Lock automatically after the app has been in the background this many minutes (0 = never).
