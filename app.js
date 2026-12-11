@@ -51,62 +51,45 @@ function freshState() {
 // ---------------------------------------------------------------------------
 
 const code = $("#code");
+const eye = $("#eye");
+const PASSWORD_RE = /^[A-Za-z0-9]{6,64}$/;   // letters and numbers, 6–64 long (Firebase needs at least 6)
 
-function dots() {
-  const n = code.value.length;
-  document.querySelectorAll("#dots i").forEach((dot, i) => dot.classList.toggle("f", i < n));
+function setReveal(on) {
+  code.type = on ? "text" : "password";
+  eye.setAttribute("aria-pressed", String(on));
+  eye.setAttribute("aria-label", on ? "Hide password" : "Show password");
 }
 
-function addDigit(d) {
-  if (code.value.length >= 6 || $("#ok").disabled) return;
-  code.value += d;
-  $("#lock-err").textContent = "";
-  dots();
-  if (code.value.length === 6) $("#lock-form").requestSubmit();
-}
-
-function lockError(msg) {
+function lockError(msg, keep) {
   $("#lock-err").textContent = msg;
-  code.value = "";
-  dots();
+  if (!keep) code.value = "";
   const f = $("#lock-form");
   f.classList.remove("shake");
   void f.offsetWidth;
   f.classList.add("shake");
   if (navigator.vibrate) navigator.vibrate(100);
+  if (!isTouch) code.focus({ preventScroll: true });
 }
 
-$("#pad").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-k]");
-  if (!b) return;
-  if (b.dataset.k === "del") { code.value = code.value.slice(0, -1); dots(); }
-  else addDigit(b.dataset.k);
+eye.addEventListener("click", () => {
+  setReveal(code.type === "password");
+  code.focus({ preventScroll: true });
 });
-code.addEventListener("input", () => {
-  code.value = code.value.replace(/\D/g, "").slice(0, 6);
-  $("#lock-err").textContent = "";
-  dots();
-  if (code.value.length === 6) $("#lock-form").requestSubmit();
-});
-
-// Type the digits with a physical keyboard too.
-document.addEventListener("keydown", (e) => {
-  if ($("#lock").hidden || document.activeElement === code || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === "Backspace") { code.value = code.value.slice(0, -1); dots(); e.preventDefault(); }
-  else if (e.key === "Enter") { $("#lock-form").requestSubmit(); e.preventDefault(); }
-  else if (/^\d$/.test(e.key)) { addDigit(e.key); e.preventDefault(); }
-});
+code.addEventListener("input", () => { $("#lock-err").textContent = ""; });
 
 $("#lock-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const pin = code.value.trim();
+  const pw = code.value.trim();
   if ($("#ok").disabled) return;
-  if (!/^\d{6}$/.test(pin)) return lockError("Enter all 6 digits.");
+  if (!pw) return lockError("Enter your password.");
+  if (!/^[A-Za-z0-9]+$/.test(pw)) return lockError("Use letters and numbers only.", true);
+  if (!PASSWORD_RE.test(pw)) return lockError("Password must be at least 6 characters.", true);
   $("#ok").disabled = true;
+  code.disabled = true;
   try {
-    const user = await signInWithCode(pin);
+    const user = await signInWithPassword(pw);
     code.value = "";
-    dots();
+    setReveal(false);
     enterChat(user);
   } catch (err) {
     const c = err && err.code;
@@ -114,19 +97,21 @@ $("#lock-form").addEventListener("submit", async (e) => {
       c === "auth/too-many-requests" ? "Too many tries. Wait a few minutes and try again." :
       c === "auth/network-request-failed" ? "No internet connection." :
       ["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found", "auth/invalid-login-credentials", "auth/invalid-email"].includes(c)
-        ? "Wrong code." : "Could not unlock. Try again.",
+        ? "Wrong password." : "Could not unlock. Try again.",
     );
   } finally {
     $("#ok").disabled = false;
+    code.disabled = false;
   }
 });
 
-// The code alone says who you are: try it against each person's account.
-async function signInWithCode(pin) {
+// The password alone says who you are: try it against each person's account.
+// (Passwords are case-sensitive, and the two people's passwords must differ.)
+async function signInWithPassword(pw) {
   let lastErr;
   for (const p of PEOPLE) {
     try {
-      const cred = await signInWithEmailAndPassword(auth, p.email, pin);
+      const cred = await signInWithEmailAndPassword(auth, p.email, pw);
       return cred.user;
     } catch (err) {
       lastErr = err;
@@ -142,7 +127,8 @@ function showLock() {
   document.body.classList.remove("privacy");
   document.title = "Just Us";
   code.value = "";
-  dots();
+  code.disabled = false;
+  setReveal(false);
   if (!isTouch) setTimeout(() => code.focus({ preventScroll: true }), 30);
 }
 
