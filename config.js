@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------
 
 // 1) Paste your Firebase web app settings here (README step 4).
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyBLhu-OWRzr2uH-KjjfAvvThXed-7jM624",
   authDomain: "anukriti-ji.firebaseapp.com",
   projectId: "anukriti-ji",
