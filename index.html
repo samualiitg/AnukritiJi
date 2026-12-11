@@ -22,23 +22,19 @@
         <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg>
       </div>
       <h1>Just Us</h1>
-      <p class="sub">Enter your 6-digit code</p>
-      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <input id="code" class="hidden-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"
-             aria-label="6-digit code" autocomplete="off">
-      <p class="err" id="lock-err" role="alert"></p>
-      <div class="pad" id="pad">
-        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
-        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
-        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
-        <button type="button" data-k="del" class="fn" aria-label="Delete">
-          <svg viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M12 9l6 6m0-6-6 6"/></svg>
-        </button>
-        <button type="button" data-k="0">0</button>
-        <button type="submit" class="ok" id="ok" aria-label="Unlock">
-          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      <p class="sub">Enter your password</p>
+      <div class="field">
+        <input id="code" type="password" maxlength="64" placeholder="Password" aria-label="Password"
+               autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button type="button" class="eye" id="eye" aria-label="Show password" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
       </div>
+      <p class="err" id="lock-err" role="alert"></p>
+      <button type="submit" class="unlock" id="ok">
+        Unlock
+        <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
     </form>
   </main>
 
