@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#14161a">
+  <title>Just Us</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Lock screen -->
+  <main id="lock" class="screen">
+    <form class="card" id="lock-form" autocomplete="off">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg>
+      </div>
+      <h1>Just Us</h1>
+      <p class="sub">Enter your 6-digit code</p>
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <input id="code" class="hidden-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"
+             aria-label="6-digit code" autocomplete="off">
+      <p class="err" id="lock-err" role="alert"></p>
+      <div class="pad" id="pad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="del" class="fn" aria-label="Delete">
+          <svg viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M12 9l6 6m0-6-6 6"/></svg>
+        </button>
+        <button type="button" data-k="0">0</button>
+        <button type="submit" class="ok" id="ok" aria-label="Unlock">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Chat -->
+  <div id="chat" class="chat" hidden>
+    <header class="top">
+      <div class="av" id="av" aria-hidden="true"></div>
+      <div class="who">
+        <b id="o-name"></b>
+        <span id="o-status">connecting…</span>
+      </div>
+      <button class="icon" id="lock-btn" title="Lock now" aria-label="Lock now">
+        <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="11" rx="2.5"/></svg>
+      </button>
+    </header>
+
+    <div class="banner" id="banner" hidden>Offline — messages will send when you reconnect</div>
+
+    <section class="msgs" id="msgs" aria-live="polite">
+      <div class="note" id="older" hidden>Loading earlier messages…</div>
+      <div id="list"></div>
+      <div class="empty" id="empty" hidden>
+        <h2>Just the two of you</h2>
+        <p>Say hello. Only you two can read what is written here.</p>
+      </div>
+    </section>
+
+    <footer class="comp">
+      <textarea id="text" rows="1" maxlength="4000" placeholder="Message" aria-label="Message"></textarea>
+      <button class="send" id="send" aria-label="Send" disabled>
+        <svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-2.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
