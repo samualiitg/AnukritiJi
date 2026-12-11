@@ -504,6 +504,7 @@ window.addEventListener("offline", () => { if (!$("#chat").hidden) $("#banner").
 
 // ---------------------------------------------------------------------------
 
+window.__justUsReady = true;
 if (String(firebaseConfig.apiKey).startsWith("PASTE")) {
   $("#lock-err").textContent = "Setup needed: fill in config.js (see README).";
 }
